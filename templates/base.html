@@ -1,0 +1,78 @@
+<!-- <!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Carbon Enterprise</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (HIDDEN ON LOGIN & REGISTER) -->
+<!-- {% if request.endpoint not in ["login", "register"] %}
+    <nav class="top-nav">
+        <div class="brand">Carbon Enterprise</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">History</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- MAIN CONTENT -->
+<!-- <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html> --> --> -->
+
+
+<!-- templates/base.html -->
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Carbon Enterprise</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+    {% if request.endpoint not in ['login_page','register_page'] %}
+    <nav class="nav">
+        <div class="brand">Carbon Enterprise</div>
+        <div class="links">
+            {% if session.get('user_id') %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+            {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class="flashes">
+            {% for cat,msg in messages %}
+            <li class="flash {{ cat }}">{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

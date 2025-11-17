@@ -1,0 +1,258 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+
+<h3>Welcome, {{ user }}</h3>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <h4>Estimate Your Carbon Footprint</h4>
+
+        <form method="post">
+
+            <label>Body Type</label>
+            <select name="Body Type" class="form-select mb-2">
+                <option>underweight</option>
+                <option>normal</option>
+                <option>overweight</option>
+                <option>obese</option>
+            </select>
+
+            <label>Vehicle Monthly Distance Km</label>
+            <input name="Vehicle Monthly Distance Km" class="form-control mb-2" value="100">
+
+            <label>Electricity Bill Monthly</label>
+            <input name="Electricity Bill Monthly" class="form-control mb-2" value="150">
+
+            <label>Monthly Grocery Bill</label>
+            <input name="Monthly Grocery Bill" class="form-control mb-2" value="200">
+
+            <label>How Long TV PC Daily Hour</label>
+            <input name="How Long TV PC Daily Hour" class="form-control mb-2" value="2">
+
+            <label>How Long Internet Daily Hour</label>
+            <input name="How Long Internet Daily Hour" class="form-control mb-2" value="3">
+
+            <label>Cooking Appliances</label>
+            <select name="Cooking_With" multiple class="form-select mb-2">
+                <option>Stove</option>
+                <option>Oven</option>
+                <option>Microwave</option>
+                <option>Grill</option>
+                <option>Airfryer</option>
+            </select>
+
+            <label>Recycling</label>
+            <select name="Recycling" multiple class="form-select mb-2">
+                <option>Paper</option>
+                <option>Plastic</option>
+                <option>Glass</option>
+                <option>Metal</option>
+            </select>
+
+            <button class="btn btn-primary mt-3">Estimate</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Result</h4>
+
+        {% if result %}
+
+        <p><b>Estimated CO₂ (kg/month):</b> {{ result.total_ml | round(2) }}</p>
+        <p><b>Lifestyle Score:</b> {{ result.score }}</p>
+
+        <h5>Breakdown</h5>
+        <ul>
+            {% for k, v in result.breakdown.items() %}
+            <li>{{ k }}: {{ v }}</li>
+            {% endfor %}
+        </ul>
+
+        <h5>Suggestions</h5>
+        <ul>
+            {% for s in result.suggestions %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <button id="pdfBtn" class="btn btn-success">Download PDF Report</button>
+
+        <!-- Result JSON -->
+<!-- <script type="application/json" id="resultJson">
+            {{ result | tojson | safe }}
+        </script>
+
+        <!-- PDF Generation Script -->
+<!-- <script>
+            document.getElementById("pdfBtn").onclick = async () => {
+                const data = JSON.parse(
+                    document.getElementById("resultJson").textContent
+                );
+
+                const payload = {
+                    inputs: data.inputs,
+                    total_ml: data.total_ml,
+                    breakdown: data.breakdown,
+                    suggestions: data.suggestions,
+                    score: data.score,
+                    benchmark: data.benchmark,
+                    offset: data.offset,
+                    user_id: "{{ session.get('user_id') }}"
+                };
+
+                const r = await fetch("/report", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const j = await r.json();
+
+                if (j.success) {
+                    window.open(j.url, "_blank"); // opens PDF in Chrome
+                } else {
+                    alert("Error generating PDF!");
+                }
+            };
+        </script>
+
+        {% else %}
+        <p class="text-muted">Fill the form and click Estimate.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %} --> --> -->
+
+
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Welcome, {{ user }}</h3>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <h4>Estimate Your Carbon Footprint</h4>
+
+        <form method="post">
+
+            <label>Body Type</label>
+            <select name="Body Type" class="form-select mb-2">
+                <option>underweight</option>
+                <option>normal</option>
+                <option>overweight</option>
+                <option>obese</option>
+            </select>
+
+            <label>Vehicle Monthly Distance Km</label>
+            <input name="Vehicle Monthly Distance Km" class="form-control mb-2" value="100">
+
+            <label>Electricity Bill Monthly</label>
+            <input name="Electricity Bill Monthly" class="form-control mb-2" value="150">
+
+            <label>Monthly Grocery Bill</label>
+            <input name="Monthly Grocery Bill" class="form-control mb-2" value="200">
+
+            <label>How Long TV PC Daily Hour</label>
+            <input name="How Long TV PC Daily Hour" class="form-control mb-2" value="2">
+
+            <label>How Long Internet Daily Hour</label>
+            <input name="How Long Internet Daily Hour" class="form-control mb-2" value="3">
+
+            <label>Cooking Appliances</label>
+            <select name="Cooking_With" multiple class="form-select mb-2">
+                <option>Stove</option>
+                <option>Oven</option>
+                <option>Microwave</option>
+                <option>Grill</option>
+                <option>Airfryer</option>
+            </select>
+
+            <label>Recycling</label>
+            <select name="Recycling" multiple class="form-select mb-2">
+                <option>Paper</option>
+                <option>Plastic</option>
+                <option>Glass</option>
+                <option>Metal</option>
+            </select>
+
+            <button class="btn btn-primary mt-3">Estimate</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Result</h4>
+
+        {% if result %}
+
+        <p><b>Estimated CO₂ (kg/month):</b> {{ result.total_ml | round(2) }}</p>
+        <p><b>Lifestyle Score:</b> {{ result.score }}</p>
+
+        <h5>Breakdown</h5>
+        <ul>
+            {% for k, v in result.breakdown.items() %}
+            <li>{{ k }}: {{ v }}</li>
+            {% endfor %}
+        </ul>
+
+        <h5>Suggestions</h5>
+        <ul>
+            {% for s in result.suggestions %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <button id="pdfBtn" class="btn btn-success">Download PDF Report</button>
+
+        <!-- Result JSON -->
+        <script type="application/json" id="resultJson">
+            {{ result | tojson | safe }}
+        </script>
+
+        <!-- PDF Generation Script (FIXED) -->
+        <script>
+            document.getElementById("pdfBtn").onclick = async () => {
+
+                const data = JSON.parse(document.getElementById("resultJson").textContent);
+
+                const user_id = "{{ session.get('user_id') }}";
+                const fixedUserId = (user_id === "None" || user_id === "") ? null : user_id;
+
+                const payload = {
+                    inputs: data,                // FIXED
+                    total_ml: data.total_ml,
+                    breakdown: data.breakdown,
+                    suggestions: data.suggestions,
+                    score: data.score,
+                    benchmark: data.benchmark || {},   // FIXED
+                    offset: data.offset || {},         // FIXED
+                    user_id: fixedUserId
+                };
+
+                const r = await fetch("/report", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const j = await r.json();
+
+                if (j.success) {
+                    window.open(j.url, "_blank");
+                } else {
+                    alert("Error generating PDF!");
+                }
+            };
+        </script>
+
+        {% else %}
+        <p class="text-muted">Fill the form and click Estimate.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

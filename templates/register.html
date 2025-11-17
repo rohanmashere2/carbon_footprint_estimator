@@ -1,0 +1,56 @@
+<!-- {% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-box">
+    <h2>Create Account</h2>
+
+    <form method="post" action="/register">
+        <label>Username</label>
+        <input name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Display Name</label>
+        <input name="display_name">
+
+        <label>Email</label>
+        <input name="email">
+
+        <button class="btn-primary">Register</button>
+    </form>
+
+    <p class="switch-text">
+        Already have an account?
+        <a href="/login">Login here</a>
+    </p>
+</div>
+
+{% endblock %} -->
+
+<!-- templates/register.html -->
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+    <h2>Create Account</h2>
+
+    <form method="post" action="/register" style="text-align:left;">
+        <label>Username</label>
+        <input name="username" class="form-control mb-2" required />
+        <label>Password</label>
+        <input name="password" type="password" class="form-control mb-2" required />
+        <label>Display name</label>
+        <input name="display_name" class="form-control mb-2" />
+        <label>Email</label>
+        <input name="email" class="form-control mb-2" />
+        <button class="btn btn-success" style="width:100%;margin-top:10px;">Register</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account? <a href="/login">Login</a>
+    </p>
+</div>
+
+{% endblock %}

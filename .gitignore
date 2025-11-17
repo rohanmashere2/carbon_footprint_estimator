@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Model files (optional)
+*.pkl
+*.joblib
+
+# Database
+backend/app.db
+
+# Generated reports
+reports/*.pdf
+
+# OS
+.DS_Store
+
+# Streamlit cache
+.streamlit/

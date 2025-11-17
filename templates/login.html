@@ -1,0 +1,49 @@
+<!-- {% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-box">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to continue</p>
+
+    <form method="post" action="/login">
+
+        <label>Username</label>
+        <input name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn-primary">Login</button>
+    </form>
+
+    <p class="switch-text">
+        Don't have an account?
+        <a href="/register">Create one</a>
+    </p>
+</div>
+
+{% endblock %} -->
+
+
+<!-- templates/login.html -->
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-container">
+    <h2>Login</h2>
+
+    <form method="post" action="/login" style="text-align:left;">
+        <label>Username</label>
+        <input name="username" class="form-control mb-2" required />
+        <label>Password</label>
+        <input name="password" type="password" class="form-control mb-2" required />
+        <button class="btn btn-primary" style="width:100%;margin-top:10px;">Login</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Don’t have an account? <a href="/register">Register here</a>
+    </p>
+</div>
+
+{% endblock %}

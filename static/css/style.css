@@ -1,0 +1,369 @@
+/* GLOBAL
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f9;
+}
+
+/* NAVBAR */
+/* .top-nav {
+    background: #1e293b;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.top-nav a {
+    color: #fff;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* MAIN CONTAINER */
+/* .main-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+} */
+/* 
+AUTH BOX
+.auth-box {
+    width: 350px;
+    margin: 70px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.auth-box input { */
+/* width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+} */
+/* 
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.subtitle {
+    margin-top: -10px;
+    margin-bottom: 20px;
+    color: gray;
+}
+
+.switch-text {
+    margin-top: 15px;
+}
+
+.switch-text a {
+    color: #2563eb;
+    text-decoration: none; */
+/* }
+
+/* DASHBOARD FORMS */
+/* label {
+    font-weight: 500;
+    margin-top: 10px;
+    display: block;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+} */
+
+
+/* button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+} */
+/* {} 
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f1722;
+    color: #e6eef6;
+    margin: 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, rgba(7, 89, 133, 0.9), rgba(19, 78, 116, 0.9));
+    color: #fff;
+}
+
+.nav .links a {
+    color: #fff;
+    margin-left: 12px;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+}
+
+.auth-container {
+    max-width: 430px;
+    margin: 70px auto;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.auth-container h2 {
+    color: #fff;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+}
+
+.card {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: #cbd5e1;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+button {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+button.btn {
+    background: #10b981;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.table td,
+.table th {
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 8px;
+    color: #e6eef6;
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+}
+
+.flash {
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.flash.success {
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.flash.danger {
+    background: rgba(239, 68, 68, 0.12);
+} 
+
+
+/* static/css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f1722;
+    color: #e6eef6;
+    margin: 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, rgba(7, 89, 133, 0.9), rgba(19, 78, 116, 0.9));
+    color: #fff;
+}
+
+.nav .links a {
+    color: #fff;
+    margin-left: 12px;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+}
+
+.auth-container {
+    max-width: 430px;
+    margin: 70px auto;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.auth-container h2 {
+    color: #fff;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+}
+
+.card {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: #cbd5e1;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+button {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+button.btn {
+    background: #10b981;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.table td,
+.table th {
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 8px;
+    color: #e6eef6;
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+}
+
+.flash {
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.flash.success {
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.flash.danger {
+    background: rgba(239, 68, 68, 0.12);
+}

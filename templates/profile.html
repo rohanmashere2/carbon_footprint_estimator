@@ -1,0 +1,161 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+<h2>{{ user }} - History</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Preview / Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history %}
+        <tr>
+            <td>{{ item.timestamp }}</td>
+            <td>
+                <button class="btn" data-json='{{ item.result_json | tojson | safe }}' onclick="showPreview(this)">
+                    View
+                </button>
+
+                <a href="#" onclick="downloadResult(this)" data-json='{{ item.result_json | tojson | safe }}'>
+                    Download PDF
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    function showPreview(btn) {
+        try {
+            const txt = btn.getAttribute("data-json");
+            const parsed = JSON.parse(txt);
+            alert(JSON.stringify(parsed, null, 2));
+        } catch (e) {
+            alert("Error reading item: " + e);
+        }
+    }
+
+    async function downloadResult(a) {
+        try {
+            const txt = a.getAttribute("data-json");
+            const parsed = JSON.parse(txt);
+
+            // If PDF already exists → open directly
+            if (parsed.pdf_path) {
+                window.open(parsed.pdf_path, "_blank");
+                return;
+            }
+
+            // Otherwise → generate a new PDF
+            const r = await fetch("/report", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(parsed)
+            });
+
+            const j = await r.json();
+
+            if (j.success && j.url) {
+                window.open(j.url, "_blank");
+            } else {
+                alert("Error generating PDF");
+            }
+
+        } catch (e) {
+            alert("Error: " + e);
+        }
+    }
+</script>
+
+{% endblock %} -->
+
+
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ user }} - History</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Preview / Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history %}
+        <tr>
+            <td>{{ item.timestamp }}</td>
+            <td>
+                <button class="btn" data-json='{{ item.result_json | tojson | safe }}' onclick="showPreview(this)">
+                    View
+                </button>
+
+                <a href="#" onclick="downloadResult(this)" data-json='{{ item.result_json | tojson | safe }}'>
+                    Download PDF
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    function showPreview(btn) {
+        try {
+            const txt = btn.getAttribute("data-json");
+            const parsed = JSON.parse(txt);
+            alert(JSON.stringify(parsed, null, 2));
+        } catch (e) {
+            alert("Error reading item: " + e);
+        }
+    }
+
+    async function downloadResult(a) {
+        try {
+            const txt = a.getAttribute("data-json");
+            const parsed = JSON.parse(txt);
+
+            // 1) If PDF already exists → open directly
+            if (parsed.pdf_path) {
+                const fullUrl = window.location.origin + parsed.pdf_path;
+                window.open(fullUrl, "_blank");
+                return;
+            }
+
+            // 2) Otherwise → generate a new PDF
+            const payload = {
+                inputs: parsed.inputs || parsed.payload || {},   // FIXED
+                total_ml: parsed.total_ml,
+                breakdown: parsed.breakdown,
+                suggestions: parsed.suggestions,
+                score: parsed.score,
+                benchmark: parsed.benchmark || {},
+                offset: parsed.offset || {},
+                user_id: "{{ session.get('user_id') }}"
+            };
+
+            const r = await fetch("/report", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const j = await r.json();
+
+            if (j.success && j.url) {
+                const fullUrl = window.location.origin + j.url;
+                window.open(fullUrl, "_blank");
+            } else {
+                alert("Error generating PDF");
+            }
+
+        } catch (e) {
+            alert("Error: " + e);
+        }
+    }
+</script>
+
+{% endblock %}
